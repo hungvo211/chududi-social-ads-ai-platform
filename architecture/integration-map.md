@@ -1,0 +1,3 @@
+# Integration map
+InnSync publishes normalized reservation, property, guest, message and delivery events; CHUDUDI requests scoped context and sends validated commands through InnSync. Channex stays in InnSync. Social and ads providers connect via adapters with scoped authorization. Attribution links touchpoints to leads/bookings/revenue where evidence permits; support estimated and unattributed states.
+Use transactional outbox, idempotent consumers, retries, dead-letter handling and reconciliation. Event envelope: event_id, event_type, schema_version, occurred_at, published_at, source_system, organization_id, tenant_id, property_id when applicable, aggregate_type/id, correlation_id, causation_id, minimal payload.
