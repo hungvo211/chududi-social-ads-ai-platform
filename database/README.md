@@ -1,0 +1,2 @@
+# Database implementation
+This directory is reserved for physical schema, migrations and sanitized seed fixtures. No production schema has been implemented. Logical designs live in ../architecture/data-platform/. Keep migrations versioned and reviewed with application changes. InnSync PMS migrations remain owned by InnSync. Do not store production exports, secrets or real customer data. Migration tooling and physical schema are pending design review.
