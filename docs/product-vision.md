@@ -1,0 +1,3 @@
+# Product vision
+CHUDUDI is an AI-operated service company and shared AI/data platform. InnSync remains a standalone hospitality product. Reuse governed AI capabilities across marketing, hospitality, research, finance, operations and HR. Central Control Center manages authorized internal and customer workspaces. Human involvement is concentrated on decisions and exceptions; automation must respect permissions and business limits.
+Agent profiles: customer service, reception, host, upsell, marketing, research and future domain agents. Profiles share runtime but differ in context, tools and permissions.
