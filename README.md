@@ -18,3 +18,7 @@ No secrets or customer data belong in this repository. Physical schema and imple
 - [Lead & Pre-booking](architecture/data-platform/lead-prebooking-model.md)
 - [Shared AI Runtime](architecture/data-platform/shared-ai-runtime-model.md)
 - [Offline runtime gate prototype](prototype/ai_runtime/README.md) — synthetic tests only. No production deployment, credentials or external actions.
+
+## Runnable local sandbox v0.1
+
+[Start the CHUDUDI Control Center pilot](pilot/README.md). Synthetic lead-to-booking workflow, shared inbox with operator/reception views, a deterministic AI simulator, SQLite persistence and mock campaign controls. 26 API tests passed locally; browser smoke test is included for CI but not locally verified (browser binary unavailable). This is an isolated demonstration, not production PostgreSQL/Redis or live InnSync/ads/LLM connectivity.
