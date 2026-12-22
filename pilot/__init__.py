@@ -1,0 +1,1 @@
+"""CHUDUDI isolated synthetic pilot."""
