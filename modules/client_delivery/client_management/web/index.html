@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>CHUDUDI Client Management</title>
+<meta name="claude:search" content="Bảng điều hành khách hàng khách sạn chạy trực tiếp, dùng dữ liệu mẫu. Người xem chọn Việt Nam, miền, điểm đến, khách hàng hoặc khách sạn, duyệt đề xuất của các agent, xem quảng cáo chạy, nhu cầu tìm phòng, nguồn khách và hộp thư của từng khách sạn. Nền xanh biển đêm, bản đồ Việt Nam phát sáng. Tên khác: control center, hotel marketing dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Chakra+Petch:wght@500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<header id="bar">
+  <div class="brand"><b>CHUDUDI</b><span id="live"><i></i><span id="clock"></span></span></div>
+  <button id="scopeBtn" type="button" aria-haspopup="dialog"><small id="scopeKind"></small><span id="scopeName"></span></button>
+  <label class="who"><span class="vh">Xem với vai trò</span><select id="user"></select></label>
+  <button id="pause" type="button" aria-pressed="false">Tạm dừng</button>
+</header>
+<div id="app">
+  <nav id="tree" aria-label="Phân tầng khách hàng"></nav>
+  <main>
+    <div id="crumb"></div>
+    <div id="tabs" role="tablist" aria-label="Màn hình"></div>
+    <div id="filters"></div>
+    <div id="view"></div>
+    <footer>Dữ liệu mẫu, mô phỏng trực tiếp. Khách sạn, khách hàng, tin nhắn và con số đều là hư cấu. Chưa kết nối quảng cáo, OTA hay InnSync thật.</footer>
+  </main>
+</div>
+<dialog id="sheet" aria-label="Chọn phạm vi"><div class="sh"><input id="q" type="search" placeholder="Tìm điểm đến, khách hàng, khách sạn" aria-label="Tìm phạm vi"><button id="close" type="button">Đóng</button></div><div id="sheetTree"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vn" viewBox="0 0 270 310"><path d="M39.7 264.2L39.4 270.8L37.5 267.1L35.5 264.6ZM114.8 41.8L111.6 42.0L104.0 46.3L102.9 50.9L99.3 53.0L90.0 52.0L91.4 57.3L87.5 61.5L86.9 66.2L80.1 72.2L76.6 73.2L69.6 92.7L74.8 101.9L86.5 113.1L86.1 117.6L83.7 116.7L112.1 145.5L115.9 145.4L120.4 150.2L126.4 160.3L131.1 164.4L136.2 177.7L140.4 194.9L140.1 196.7L139.3 194.9L139.7 206.4L142.7 212.9L143.1 220.0L141.0 217.0L138.8 219.1L140.4 224.2L138.5 223.7L139.5 232.9L138.7 231.8L137.7 233.8L138.3 237.5L137.1 240.0L135.3 240.2L134.3 245.3L131.1 245.7L120.6 253.3L117.2 254.0L115.4 257.6L101.1 264.0L97.8 262.0L96.2 258.8L95.1 264.0L90.9 261.3L88.5 262.7L91.2 263.1L91.4 266.1L85.8 266.0L92.0 269.7L88.3 274.8L79.5 267.6L86.7 275.6L87.9 279.2L86.2 280.8L84.2 280.9L73.7 272.0L79.9 280.1L80.1 284.1L67.3 290.1L63.8 296.0L59.9 299.4L53.2 300.1L55.7 297.1L54.1 296.0L54.7 279.9L55.8 275.7L59.5 274.0L59.3 272.1L53.9 267.9L51.2 268.6L46.7 263.8L49.3 261.7L54.8 261.3L58.6 258.0L58.6 253.8L63.7 255.1L65.5 253.0L72.2 252.2L74.1 254.7L80.0 256.1L79.9 251.3L74.1 246.1L74.0 239.3L77.0 236.8L84.6 238.3L84.9 233.0L90.3 232.4L100.2 225.9L103.7 226.8L105.8 224.7L106.8 221.2L105.2 211.4L107.8 203.3L102.4 189.5L103.1 184.6L106.4 179.0L105.3 172.4L108.7 166.9L99.3 156.0L103.6 153.0L103.8 151.1L94.8 144.9L93.2 141.7L91.1 142.9L89.5 142.1L87.4 139.0L86.5 132.9L71.0 117.3L66.5 108.9L60.8 105.2L59.3 103.0L60.5 99.0L52.2 95.9L36.4 85.9L39.7 82.4L39.1 78.5L49.7 79.6L56.3 71.6L54.8 68.0L51.9 67.9L50.3 64.5L45.5 63.2L49.6 59.1L40.4 53.1L31.4 58.1L21.2 54.2L16.4 46.7L18.2 38.4L15.7 35.9L14.2 38.4L12.7 38.5L11.2 33.9L2.5 24.4L9.0 17.0L18.9 23.0L25.5 16.6L28.7 20.2L31.2 16.4L37.3 21.2L41.2 16.0L45.6 17.9L51.6 15.6L53.7 13.8L55.0 9.3L62.9 5.1L68.2 10.6L73.9 13.5L79.7 12.6L82.2 14.9L87.3 13.8L91.8 16.4L87.5 22.0L89.6 32.4L95.5 33.5L102.9 39.8L110.7 38.9ZM88.7 298.4L87.8 298.0L89.6 296.7ZM99.3 264.0L97.7 265.3L99.0 263.6L99.9 263.1ZM93.5 55.7L91.6 54.7L92.2 53.4ZM107.7 47.7L103.9 50.1L104.8 47.3ZM106.1 53.5L103.8 53.9L106.1 51.7ZM96.7 57.0L94.4 55.5L97.0 55.3Z"/></symbol></svg>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>

@@ -12,7 +12,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pilot.run
 ```
 
-Open **http://127.0.0.1:8765**. The first launch prints a randomly generated local demo password. Save it for subsequent sessions. Optional: set `CHUDUDI_DEMO_PASSWORD` before the very first launch (12+ chars). Use **operator** for control center, **reception** for one hotel only, and **other** for the synthetic second tenant. All three share the local sandbox password intentionally; this is not production authentication. No real customer data, secrets, or platform accounts should be entered.
+Open **http://127.0.0.1:8765** for the Client Management interface (invented data, no login). Open **http://127.0.0.1:8765/sandbox** for the API workflow sandbox described below. The first launch prints a randomly generated local demo password. Save it for subsequent sessions. Optional: set `CHUDUDI_DEMO_PASSWORD` before the very first launch (12+ chars). Use **operator** for control center, **reception** for one hotel only, and **other** for the synthetic second tenant. All three share the local sandbox password intentionally; this is not production authentication. No real customer data, secrets, or platform accounts should be entered.
 
 Linux/macOS:
 

@@ -1,24 +1,35 @@
-# CHUDUDI AI Platform
+# CHUDUDI platform
 
-Shared AI and Data Platform for CHUDUDI, InnSync and future Market Research, Finance, Operations and HR domains.
+One repository for the systems CHUDUDI builds to run its services and its own departments. Each function is a module. Modules share the same identifiers, permissions, tasks, approvals and logs, so they work as one company instead of separate tools.
 
-## Approved architecture — 2026-12-22
+## Layout
 
-CHUDUDI provides shared AI orchestration, governed tools, knowledge, conversations, marketing and analytics. InnSync remains the authoritative PMS and Channex/OTA gateway. Integrate via APIs and reliable events, never direct cross-domain writes.
+| Path | Contents |
+|---|---|
+| `platform/` | Index of the shared services every module must use |
+| `modules/client_delivery/client_management/` | Client hotel accounts: ads, social and OTA messages, and their agents |
+| `modules/client_delivery/revenue/` | Room price proposals for managed hotels |
+| `modules/market_data/` | Vietnam travel market data |
+| `contracts/` | Versioned event, conversation and AI runtime contracts |
+| `database/` | Schema prototypes and migrations |
+| `pilot/`, `prototype/` | Runnable sandbox and offline AI runtime gate, synthetic data only |
+| `architecture/`, `docs/` | Design, policies and decisions |
 
-Start with a modular monolith, PostgreSQL domain schemas, Redis workers and object storage. Keep InnSync operational storage separate. Agents operate under tenant-scoped permissions, action limits and audit. Store logical data design in architecture/data-platform and physical migrations in database. Split repositories or services only when justified.
+InnSync stays in its own repository and connects through APIs and events. See [ADR-007](docs/decisions/ADR-007-platform-monorepo-and-unified-data-system.md).
 
-No secrets or customer data belong in this repository. Physical schema and implementation details remain subject to review.
+## Status
 
-## Current draft design stack
+Design and local sandbox. Nothing here runs in production or connects to InnSync, an ads provider or an AI model.
 
 - [Shared Core](architecture/data-platform/shared-core-model.md)
 - [Governance and integration](architecture/data-platform/integration-and-governance-model.md)
-- [Customer and Conversation](architecture/data-platform/customer-conversation-model.md)
-- [Lead & Pre-booking](architecture/data-platform/lead-prebooking-model.md)
-- [Shared AI Runtime](architecture/data-platform/shared-ai-runtime-model.md)
-- [Offline runtime gate prototype](prototype/ai_runtime/README.md) — synthetic tests only. No production deployment, credentials or external actions.
+- [Customer and conversation](architecture/data-platform/customer-conversation-model.md)
+- [Lead and pre-booking](architecture/data-platform/lead-prebooking-model.md)
+- [Shared AI runtime](architecture/data-platform/shared-ai-runtime-model.md)
+- [Start the Control Center sandbox](pilot/README.md)
 
-## Runnable local sandbox v0.1
+## Rules
 
-[Start the CHUDUDI Control Center pilot](pilot/README.md). Synthetic lead-to-booking workflow, shared inbox with operator/reception views, a deterministic AI simulator, SQLite persistence and mock campaign controls. 26 API tests passed locally; browser smoke test is included for CI but not locally verified (browser binary unavailable). This is an isolated demonstration, not production PostgreSQL/Redis or live InnSync/ads/LLM connectivity.
+- Adding a module: follow [the module contract](docs/module-contract.md).
+- How agents and people work together: [operating model](docs/operating-model.md).
+- No secrets, customer data or client names in this repository.

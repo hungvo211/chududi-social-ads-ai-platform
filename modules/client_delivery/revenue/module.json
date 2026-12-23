@@ -1,0 +1,40 @@
+{
+  "module": "revenue",
+  "department": "client_delivery",
+  "commanded_by": [
+    "delivery"
+  ],
+  "status": "sample",
+  "commands": [
+    {
+      "type": "rates.read_position",
+      "does": "Compare own prices, bookings, demand and competitor prices for coming nights",
+      "effect": "read",
+      "approval": "none"
+    },
+    {
+      "type": "rates.propose",
+      "does": "Propose a price per night with a reason",
+      "effect": "draft",
+      "approval": "none"
+    },
+    {
+      "type": "rates.apply",
+      "does": "Send approved prices to InnSync, which updates the sales channels",
+      "effect": "change",
+      "approval": "person",
+      "limits": [
+        "Floor and ceiling price in the hotel contract",
+        "Maximum change per night per day",
+        "Only the nights approved"
+      ],
+      "undo": "Send the previous prices"
+    },
+    {
+      "type": "rates.signal_ads",
+      "does": "Tell the ads function which nights need more or less advertising",
+      "effect": "draft",
+      "approval": "none"
+    }
+  ]
+}

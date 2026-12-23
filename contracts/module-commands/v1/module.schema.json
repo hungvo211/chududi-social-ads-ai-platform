@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module manifest v1 (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module",
+    "department",
+    "commanded_by",
+    "status",
+    "commands"
+  ],
+  "properties": {
+    "module": {
+      "type": "string",
+      "pattern": "^[a-z][a-z_]*$"
+    },
+    "department": {
+      "enum": [
+        "client_delivery",
+        "rnd",
+        "sales_marketing",
+        "finance",
+        "hr",
+        "it_data",
+        "legal"
+      ]
+    },
+    "commanded_by": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "gm",
+          "delivery",
+          "rnd",
+          "sales-marketing",
+          "finance",
+          "hr",
+          "it-data",
+          "legal"
+        ]
+      }
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "sample",
+        "live"
+      ]
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "does",
+          "effect",
+          "approval"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z_]+\\.[a-z_]+$"
+          },
+          "does": {
+            "type": "string",
+            "minLength": 5
+          },
+          "effect": {
+            "enum": [
+              "read",
+              "draft",
+              "change"
+            ]
+          },
+          "approval": {
+            "enum": [
+              "none",
+              "person"
+            ]
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "undo": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "effect": {
+              "const": "change"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "limits",
+            "undo"
+          ],
+          "properties": {
+            "approval": {
+              "const": "person"
+            },
+            "limits": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

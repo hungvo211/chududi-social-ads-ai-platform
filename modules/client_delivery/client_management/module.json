@@ -1,0 +1,69 @@
+{
+  "module": "client_management",
+  "department": "client_delivery",
+  "commanded_by": [
+    "delivery"
+  ],
+  "status": "sample",
+  "commands": [
+    {
+      "type": "ads.read_performance",
+      "does": "Read spend, clicks and matched bookings",
+      "effect": "read",
+      "approval": "none"
+    },
+    {
+      "type": "ads.propose_change",
+      "does": "Prepare a budget or status change with a reason",
+      "effect": "draft",
+      "approval": "none"
+    },
+    {
+      "type": "ads.apply_change",
+      "does": "Apply one approved budget or status change",
+      "effect": "change",
+      "approval": "person",
+      "limits": [
+        "Daily and monthly cap of the ad account",
+        "Maximum change size",
+        "Stop-loss rule"
+      ],
+      "undo": "Restore the previous budget or status"
+    },
+    {
+      "type": "booking_advice.read_queue",
+      "does": "List conversations and why a person is needed",
+      "effect": "read",
+      "approval": "none"
+    },
+    {
+      "type": "booking_advice.hand_to_person",
+      "does": "Stop the agent and assign the conversation to staff",
+      "effect": "draft",
+      "approval": "none"
+    },
+    {
+      "type": "ota_messages.sync",
+      "does": "Read new messages through InnSync",
+      "effect": "read",
+      "approval": "none"
+    },
+    {
+      "type": "ota_messages.draft_reply",
+      "does": "Write a reply for review",
+      "effect": "draft",
+      "approval": "none"
+    },
+    {
+      "type": "ota_messages.send_reply",
+      "does": "Send one approved reply",
+      "effect": "change",
+      "approval": "person",
+      "limits": [
+        "Channel supports sending",
+        "Conversation is not held by staff"
+      ],
+      "undo": "Not possible after sending; send a correction"
+    }
+  ]
+}
