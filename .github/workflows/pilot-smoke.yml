@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'pilot/**'
+      - 'modules/client_delivery/client_management/**'
       - '.github/workflows/pilot-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -30,3 +31,4 @@ jobs:
       - run: python -m pip install -r pilot/requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
       - run: python -m pilot.browser_smoke
+      - run: python modules/client_delivery/client_management/test_web.py

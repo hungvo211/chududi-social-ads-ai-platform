@@ -1,6 +1,22 @@
 # Client Management
 
-Owner: Client Delivery. One place to manage client hotels' accounts: advertising, social messages and OTA messages. The sandbox in `pilot/` is the first version, with synthetic data only.
+Owner: Client Delivery. One place to manage client hotels' accounts: advertising, social messages and OTA messages. The interface is in [`web/`](web/) with invented data; it is not connected to any API yet. The workflow sandbox stays in `pilot/`.
+
+## Interface
+
+Hotels are grouped as country, region, destination city, client, hotel. One client can own hotels in several cities.
+
+| Level | Screens | Main figures |
+|---|---|---|
+| Vietnam, region | Live, market, performance | Room searches by destination, guest origin, age, party, needs, lead time, budget, return |
+| Account manager portfolio | Live, market, performance | Hotels needing attention, revenue, budget, cost per booking |
+| City | Live, market, performance | Same market view for one city, occupancy, hotels managed |
+| Client | Live, performance | Revenue and occupancy across its hotels |
+| Hotel | Live, messages, ads, performance | RevPAR, occupancy, rate, conversations, campaigns |
+
+Messages appear only inside one hotel. Role limits here are display only; the server must enforce them when data is connected.
+
+Check: `python modules/client_delivery/client_management/test_web.py` (needs Playwright and Chromium).
 
 ## Agents in this module
 

@@ -7,6 +7,7 @@ import json
 import secrets
 from fastapi import FastAPI, HTTPException, Header
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from .db import Database, now, uid, token_hash, verify_password
 
@@ -126,8 +127,8 @@ def create_app(path, password=None):
     db.initialize(password)
     api=FastAPI(title="CHUDUDI local sandbox",version="0.1",docs_url="/docs")
     api.state.db=db
-    @api.get("/")
-    def home(): return FileResponse(Path(__file__).parent/"static/index.html")
+    @api.get("/sandbox")
+    def sandbox(): return FileResponse(Path(__file__).parent/"static/index.html")
     @api.get("/health")
     def health():
         with db.tx() as c: c.execute("SELECT 1")
@@ -341,4 +342,6 @@ def create_app(path, password=None):
             c.execute("UPDATE campaigns SET status=? WHERE tenant_id=? AND property_id=? AND id=?",(status,*s,id))
             audit(c,*s,u["id"],"mock_campaign_"+data.action,id)
             return {"status":status,"mode":"mock"}
+    # Client Management interface (invented data, no API calls). Mounted last so it never shadows an API route.
+    api.mount("/",StaticFiles(directory=Path(__file__).parents[1]/"modules/client_delivery/client_management/web",html=True))
     return api
