@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module command v1 (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "command_id",
+    "idempotency_key",
+    "type",
+    "requested_by",
+    "reason",
+    "organization_id",
+    "tenant_id",
+    "property_id",
+    "task_id",
+    "created_at",
+    "expires_at",
+    "args"
+  ],
+  "properties": {
+    "command_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 100
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z_]+$"
+    },
+    "requested_by": {
+      "type": "string",
+      "minLength": 2
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 500
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "property_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "task_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "args": {
+      "type": "object"
+    }
+  }
+}

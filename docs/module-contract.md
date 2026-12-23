@@ -22,6 +22,7 @@ Give it a separate repository when any of these is true:
 7. Publish 3 to 5 indicators for the company overview.
 8. Have an off switch and a manual way to continue.
 9. Include tests for permissions.
+10. List the commands it accepts in `module.json` ([module commands](../contracts/module-commands/v1/README.md)).
 
 ## Folder
 

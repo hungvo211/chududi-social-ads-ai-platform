@@ -50,10 +50,36 @@ def main(shots=None, css=""):
             js("window.__cm.go('phu-quoc')"); assert js("window.__cm.S.scope") != "phu-quoc" and "Phú Quốc" not in g.locator("body").inner_text()
         # approve and undo
         g.locator("#user").select_option("admin"); g.locator("[data-ok^=a]").first.click(); g.locator("#toast button").click()
+        # price proposals stay inside the limits: 10% a night, floor and ceiling, whole 10,000 VND
+        assert js("""()=>{const c=window.__cm;return Object.values(c.H).every(h=>c.fwd(h).length===14&&c.fwd(h).every(f=>{const p=c.propose(h,f).p;
+          return Math.abs(p/f.p-1)<=.1+1e-9&&(p===f.p||(p>=c.floorP(h)&&p<=c.ceilP(h)&&p%10000===0))}))}""")
+        # approving a price sends a command to the price module; the price changes only when it is done, and undo restores it
+        js("window.__cm.go('ks-thong-reo','price')"); before = js("window.__cm.fwd(window.__cm.H['ks-thong-reo']).map(f=>f.p)")
+        now = "window.__cm.fwd(window.__cm.H['ks-thong-reo']).map(f=>f.p)"
+        g.locator("[data-pall]").click(); assert js(now) == before
+        assert js("window.__cm.cmdList()[0].by==='Người duyệt'||window.__cm.cmdList().some(c=>c.mod==='price'&&c.by==='Người duyệt')")
+        g.wait_for_timeout(3200); assert js(now) != before and g.locator("[data-pok]").count() == 0
+        g.locator("#toast button").click(); assert js(now) == before
+        # a command that changes something waits for a person; a read-only one runs by itself
+        js("window.__cm.go('ks-ho-may','ctl')"); count = lambda st: js(f"window.__cm.cmdList().filter(c=>c.st==='{st}').length")
+        w = count("wait"); g.locator("#cx").select_option(label="Tạm dừng chiến dịch TikTok (cần duyệt)"); g.locator("#cmd button").click(); assert count("wait") == w + 1
+        g.locator("#cx").select_option(label="So giá với nhóm cạnh tranh"); g.locator("#cmd button").click(); assert count("wait") == w + 1 and js("window.__cm.cmdList().some(c=>c.st==='sent'&&c.by.startsWith('Người ra lệnh'))")
+        for f, vs in [("cst", ["wait", "run", "done", "fail", "all"]), ("cmo", ["ads", "price", "ota", "book", "mkt", "all"])]:
+            for v in vs:
+                g.locator(f"[data-f={f}][data-v={v}]").click(); assert g.locator(".cm").count() == min(14, js("window.__cm.cmdShown().length"))
+        # source filter shows only cards that use that source
+        js("window.__cm.go('viet-nam','perf')")
+        for k in ["ads", "all"]:
+            g.locator(f"[data-f=src][data-v={k}]").click(); assert g.locator("#view [data-s]:visible").count() == g.locator("#view [data-s]" if k == "all" else f"#view [data-s~={k}]").count()
+        # reception sees prices but cannot approve them, and has no ads or command screen
+        g.locator("#user").select_option("le-tan"); js("window.__cm.go('ks-thong-reo','price')")
+        assert g.locator("[data-pok],[data-pall],[data-sug]").count() == 0 and g.locator("[data-tab=ads],[data-tab=ctl]").count() == 0
+        js("window.__cm.go('ks-thong-reo','live')"); assert g.locator("[data-ok^=a]").count() == 0
+        g.locator("#user").select_option("admin")
         # no sideways scroll on any screen
         for w in (360, 390, 768, 1360):
             m = page(w, 800)
-            for s, ts in [("viet-nam", ["live", "market", "perf"]), ("da-nang", ["live", "market", "perf"]), ("kh-bien-goi", ["live", "perf"]), ("ks-bien-goi", ["live", "inbox", "ads", "perf"])]:
+            for s, ts in [("viet-nam", ["live", "market", "perf", "ctl"]), ("da-nang", ["live", "market", "perf", "ctl"]), ("kh-bien-goi", ["live", "perf", "ctl"]), ("ks-bien-goi", ["live", "inbox", "ads", "price", "perf", "ctl"])]:
                 for t in ts:
                     m.evaluate(f"window.__cm.go('{s}','{t}')"); m.wait_for_timeout(120)
                     assert m.evaluate("document.documentElement.scrollWidth") <= w, (w, s, t)

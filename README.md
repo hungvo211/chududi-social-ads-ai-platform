@@ -8,6 +8,7 @@ One repository for the systems CHUDUDI builds to run its services and its own de
 |---|---|
 | `platform/` | Index of the shared services every module must use |
 | `modules/client_delivery/client_management/` | Client hotel accounts: ads, social and OTA messages, and their agents |
+| `modules/client_delivery/revenue/` | Room price proposals for managed hotels |
 | `modules/market_data/` | Vietnam travel market data |
 | `contracts/` | Versioned event, conversation and AI runtime contracts |
 | `database/` | Schema prototypes and migrations |

@@ -12,7 +12,9 @@ Hotels are grouped as country, region, destination city, client, hotel. One clie
 | Account manager portfolio | Live, market, performance | Hotels needing attention, revenue, budget, cost per booking |
 | City | Live, market, performance | Same market view for one city, occupancy, hotels managed |
 | Client | Live, performance | Revenue and occupancy across its hotels |
-| Hotel | Live, messages, ads, performance | RevPAR, occupancy, rate, conversations, campaigns |
+| Hotel | Live, messages, ads, room prices, performance | RevPAR, occupancy, rate, conversations, campaigns, price proposals |
+
+Every level also has a commands screen. Figures carry their source: advertising, InnSync or market data. The room price screen belongs to the [Revenue](../revenue/README.md) module.
 
 Messages appear only inside one hotel. Role limits here are display only; the server must enforce them when data is connected.
 

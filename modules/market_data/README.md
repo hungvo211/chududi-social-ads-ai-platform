@@ -18,6 +18,10 @@ One row per observation:
 | `raw_ref` | Link to the original evidence |
 | `job_id` | The collection run |
 
+## Use in the dashboard
+
+The dashboard reads this store and labels each figure with its source, time and confidence. Advertising results and InnSync figures stay separate sources.
+
 ## Rules
 
 - Append only. A new price is a new row; history is the asset.

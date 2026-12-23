@@ -1,0 +1,23 @@
+{
+  "module": "market_data",
+  "department": "rnd",
+  "commanded_by": [
+    "rnd",
+    "delivery"
+  ],
+  "status": "planned",
+  "commands": [
+    {
+      "type": "market.read_area",
+      "does": "Read demand, guest origin and median prices for an area",
+      "effect": "read",
+      "approval": "none"
+    },
+    {
+      "type": "market.request_refresh",
+      "does": "Ask for a new collection run from an approved source",
+      "effect": "draft",
+      "approval": "none"
+    }
+  ]
+}

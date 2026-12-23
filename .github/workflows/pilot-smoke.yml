@@ -3,7 +3,8 @@ on:
   pull_request:
     paths:
       - 'pilot/**'
-      - 'modules/client_delivery/client_management/**'
+      - 'modules/**'
+      - 'contracts/**'
       - '.github/workflows/pilot-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -19,6 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r pilot/requirements.txt
       - run: python -m unittest pilot.test_pilot -v
+      - run: python -m pip install jsonschema && python contracts/module-commands/v1/validate.py
       - run: python -m unittest discover -s prototype/ai_runtime -p 'test_*.py' -v
   browser:
     runs-on: ubuntu-latest

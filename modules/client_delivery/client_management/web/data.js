@@ -77,7 +77,7 @@ const USERS = [
   { id: "am-bao", name: "Quốc Bảo", role: "Account manager, 5 khách sạn", root: "cua-toi", hotels: ["ks-thong-reo", "ks-suong-som", "ks-ho-may", "ks-song-xanh", "ks-hon-ngoc"] },
   { id: "le-tan", name: "Lễ tân Thông Reo Hill", role: "Một khách sạn", root: "ks-thong-reo", hotels: ["ks-thong-reo"] }
 ];
-const AGENT = { ads: "Agent quảng cáo", book: "Agent đặt phòng", ota: "Agent tin nhắn OTA", mkt: "Agent thị trường", price: "Agent giá phòng" };
+const AGENT = { ads: "Agent quảng cáo", book: "Agent đặt phòng", ota: "Agent tin nhắn OTA", mkt: "Agent thị trường", price: "Agent giá phòng", ops: "Agent Client Delivery" };
 
 // ---------- conversations: only ever shown inside one hotel ----------
 const NAMES = ["Ngọc Anh", "Thanh Tùng", "Kim Min-ji", "Hoàng Long", "Emma W.", "Bảo Trân", "Đức Huy", "Lena K.", "Phương Linh", "Tan Wei", "Gia Hân", "Quang Khải"];
@@ -107,15 +107,44 @@ let aid = 0; const acts = [], feed = [];
 const KIND = {
   budget: h => { const c = h.camp[hash(h.id + aid) % 2]; return { agent: "ads", title: `Tăng ngân sách ${CH.find(x => x[0] === c.ch)[1]} thêm 15%`, why: `Chiến dịch "${c.name}" hết ngân sách trước 17 giờ trong 3 ngày liền, chi phí mỗi đặt phòng vẫn dưới ngưỡng.`, gain: `Thêm khoảng ${(c.cap * .15 / 1000).toFixed(0)}.000 ₫ mỗi ngày`, ok: "Duyệt tăng", run: () => { const o = c.cap; c.cap = Math.round(c.cap * 1.15 / 10000) * 10000; return () => c.cap = o } } },
   pause: h => { const c = h.camp[2]; return { agent: "ads", title: "Tạm dừng chiến dịch TikTok", why: `"${c.name}" có chi phí mỗi đặt phòng cao gấp đôi các kênh khác trong 7 ngày.`, gain: `Tiết kiệm khoảng ${(c.cap / 1000).toFixed(0)}.000 ₫ mỗi ngày`, ok: "Duyệt dừng", run: () => { c.on = false; return () => c.on = true } } },
-  price: h => ({ agent: "price", title: "Tăng giá cuối tuần tới 8%", why: `Nhu cầu tìm phòng ở ${C[h.city].name} đang cao hơn tuần trước, phòng cuối tuần còn ít.`, gain: "Áp dụng cho 2 đêm, đổi lại được", ok: "Duyệt giá" }),
+  price: h => ({ agent: "price", title: "Tăng giá cuối tuần tới 8%", why: `Nhu cầu tìm phòng ở ${C[h.city].name} đang cao hơn tuần trước, phòng cuối tuần còn ít.`, gain: "Áp dụng cho 2 đêm, đổi lại được", ok: "Duyệt giá", run: () => { const L = fwd(h).filter(f => [5, 6].includes(dayDate(f.i).getDay()) && !f.done).slice(0, 2), o = L.map(f => f.p); L.forEach(f => { f.p = clampP(h, f.p * 1.08); f.done = true }); return () => L.forEach((f, k) => { f.p = o[k]; f.done = false }) } }),
   review: h => ({ agent: "ota", title: "Duyệt 2 câu trả lời đánh giá", why: "Hai đánh giá mới dưới 7 điểm trên kênh OTA, agent đã soạn câu trả lời.", gain: "Đang trong hạn trả lời 24 giờ", ok: "Duyệt đăng" }),
-  contract: h => ({ agent: "mkt", title: "Hợp đồng sắp hết hạn", why: `Còn ${h.contract} ngày. Cần gặp chủ khách sạn và chuẩn bị kết quả 6 tháng.`, gain: "Nhắc trước 45 ngày", ok: "Nhận việc" })
+  contract: h => ({ agent: "ops", title: "Hợp đồng sắp hết hạn", why: `Còn ${h.contract} ngày. Cần gặp chủ khách sạn và chuẩn bị kết quả 6 tháng.`, gain: "Nhắc trước 45 ngày", ok: "Nhận việc" })
 };
 function addAct(h, kind, fresh) { if (acts.some(a => a.hotel === h.id && a.kind === kind)) return; acts.push({ id: "a" + ++aid, hotel: h.id, kind, at: Date.now() - (fresh ? 0 : (hash(h.id + kind) % 170) * 60e3), prio: { contract: 2, price: 2, review: 1, budget: 1, pause: 1 }[kind], ...KIND[kind](h) }) }
 HOTEL.forEach((h, i) => { if (h.contract < 45) addAct(h, "contract"); if (i % 4 === 1) addAct(h, "budget"); if (i % 7 === 3) addAct(h, "pause"); if (i % 6 === 2) addAct(h, "price"); if (i % 9 === 4) addAct(h, "review") });
 ["ks-thong-reo", "ks-bien-goi"].forEach(i => addAct(H[i], "budget"));
 const need = ids => ids.flatMap(i => inbox(i).filter(t => t.state === "need").map(t => ({ id: "n" + t.id, hotel: i, kind: "help", at: t.at, prio: 0, agent: t.ch.includes(".") || t.ch === "Agoda" ? "ota" : "book", title: "Khách cần người hỗ trợ", why: t.why + ", qua " + t.ch + ". Agent đã dừng trả lời.", gain: "", ok: "Nhận hội thoại", thread: t.id })));
 const actionsFor = ids => { const s = new Set(ids); return [...need(ids), ...acts.filter(a => s.has(a.hotel))].sort((a, b) => a.prio - b.prio || a.at - b.at) };
+
+// ---------- room prices for the next 14 nights: own price and bookings from InnSync, demand and competitors from market data ----------
+const r10 = v => Math.round(v / 10000) * 10000, floorP = h => r10(h.adr0 * .75), ceilP = h => r10(h.adr0 * 1.35), clampP = (h, v) => Math.max(floorP(h), Math.min(ceilP(h), r10(v)));
+const compP = (c, i) => c.price * 1000 * (.84 + season(c, i) * .17);
+function fwd(h) {
+  if (h.fwd) return h.fwd; const c = C[h.city], r = rng("f" + h.id), avg = Array.from({ length: 28 }, (_, k) => season(c, T + 1 + k)).reduce((a, v) => a + v, 0) / 28;
+  return h.fwd = Array.from({ length: 14 }, (_, k) => { const i = T + 1 + k, s = season(c, i), dem = s / avg, pace = .72 + r() * .62; return { i, k, dem, pace, occ: Math.min(.97, Math.max(.06, .56 * s * pace * (1 - k * .042))), comp: r10(compP(c, i) * (.95 + r() * .1)), p: r10(h.adr0 * (.9 + r() * .1)), done: false } })
+}
+// proposal rule: at most 10% per night, inside floor and ceiling; on a slow night further away, advertise first and cut the price later
+function propose(h, f) {
+  const w = (f.dem - 1) * .45 + (f.pace - 1) * .28, up = Math.min(.1, w), dn = Math.max(-.1, w);
+  if (f.done) return { p: f.p, ad: "Giữ", why: "Đã đổi hôm nay" };
+  if (w > .025) return { p: Math.min(clampP(h, f.p * (1 + up)), r10(f.p * 1.1 - 4999)), ad: f.occ > .55 ? "Giảm" : "Giữ", why: f.dem > 1.05 ? "Nhu cầu cao" : "Phòng bán nhanh hơn thường lệ" };
+  if (w < -.025) return f.k > 6 ? { p: f.p, ad: "Tăng", why: "Còn trống, tăng quảng cáo trước" } : { p: Math.max(clampP(h, f.p * (1 + dn)), r10(f.p * .9 + 4999)), ad: "Tăng", why: "Còn trống, sát ngày" };
+  return { p: f.p, ad: "Giữ", why: "Ổn định" }
+}
+
+// ---------- commands: the Client Delivery agent asks a module to do one thing; anything that changes a live system waits for a person ----------
+const MOD = { ads: ["Quảng cáo", "Client Delivery"], book: ["Tư vấn đặt phòng", "Client Delivery"], ota: ["Tin nhắn OTA", "Client Delivery"], price: ["Giá phòng", "Client Delivery, chức năng Revenue"], mkt: ["Dữ liệu thị trường", "R&D, chức năng Research"] };
+// module, label, result when it only reads, or the kind of proposal it opens
+const CMD = [["ads", "Đọc chi phí hôm nay", "Trong hạn mức"], ["ads", "Tăng ngân sách 15%", "", "budget"], ["ads", "Tạm dừng chiến dịch TikTok", "", "pause"], ["price", "So giá với nhóm cạnh tranh", "Đã so 14 đêm tới"], ["price", "Tăng giá cuối tuần tới 8%", "", "price"], ["ota", "Đồng bộ tin nhắn từ InnSync", "Không thiếu tin nào"], ["ota", "Soạn trả lời đánh giá", "", "review"], ["book", "Kiểm tra phòng trống trên InnSync", "Đã cập nhật"], ["mkt", "Cập nhật giá thị trường 14 đêm tới", "12 khách sạn cùng phân khúc"]];
+let cid = 0, onCmd = () => { }; const cmds = [];
+function send(hotel, mod, title, by, run, res = "Đã thực hiện", late = 0) {
+  const c = { id: "c" + ++cid, hotel, mod, title, by, at: Date.now() - late, st: late ? "done" : "sent", res }; cmds.unshift(c); if (cmds.length > 300) cmds.pop(); if (late) return c;
+  setTimeout(() => { if (c.st === "sent") { c.st = "run"; onCmd(c) } }, 900); setTimeout(() => { if (c.st !== "run") return; c.un = run?.(); c.st = "done"; onCmd(c) }, 2800); return c }
+const undoCmd = c => { c.un?.(); c.un = null; c.st = "undo" };
+HOTEL.forEach((h, n) => { const r = rng("c" + h.id); for (let k = 0; k < 4; k++) { const x = pick2(CMD.filter(c => !c[3]), r); send(h.id, x[0], x[1], "Tự chạy, chỉ đọc", null, x[2], (3 + r() * 300) * 6e4) } if (n % 7 === 2) { const c = send(h.id, "mkt", CMD[8][1], "Tự chạy, chỉ đọc", null, "Nguồn giá không trả lời", (10 + r() * 90) * 6e4); c.st = "fail" } });
+function pick2(a, r) { return a[Math.floor(r() * a.length)] }
+cmds.sort((a, b) => b.at - a.at);
 
 // ---------- live engine ----------
 const say = (hotel, agent, text) => { feed.unshift({ id: Math.random(), hotel, agent, text, at: Date.now() }); if (feed.length > 260) feed.pop() };
@@ -125,7 +154,8 @@ const LINE = {
   book: () => pick(["Gửi báo giá 2 đêm cho một khách", "Kiểm tra phòng trống trên InnSync", "Nhắc một khách đang giữ phòng"]),
   ota: () => pick(["Trả lời một khách Booking.com", "Trả lời câu hỏi nhận phòng sớm trên Agoda", "Đồng bộ tin nhắn sang InnSync"]),
   mkt: h => pick([`Ghi giá 12 khách sạn cùng phân khúc ở ${C[h.city].name}`, `Cập nhật lượt tìm phòng ở ${C[h.city].name}`]),
-  price: () => pick(["So giá cuối tuần với nhóm cạnh tranh", "Giữ nguyên giá, nhu cầu ổn định"])
+  price: () => pick(["So giá cuối tuần với nhóm cạnh tranh", "Giữ nguyên giá, nhu cầu ổn định"]),
+  ops: () => pick(["Giao lệnh đọc chi phí cho module Quảng cáo", "Nhận kết quả từ module Giá phòng", "Kiểm tra lệnh trễ hạn"])
 };
 const pulse = { clk: 0, cost: 0, book: 0, msg: 0 }; let changed = new Set();
 function tick(ids) {
@@ -133,6 +163,7 @@ function tick(ids) {
   for (let k = 0; k < 3 + Math.random() * 4; k++) { const h = scope(), c = pick(h.camp); if (!c.on) continue; const a = h.ad[c.ch], n = 1 + Math.floor(Math.random() * 3), cost = n * CH.find(x => x[0] === c.ch)[3] * (.9 + Math.random() * .2); if (a.cost[T] + cost > c.cap) continue;
     a.clk[T] += n; a.imp[T] += n * 26; a.cost[T] += cost; C[h.city].search[T] += n * 2; if (s.has(h.id)) { pulse.clk += n; pulse.cost += cost } }
   if (Math.random() < .45) { const h = scope(), k = pick(Object.keys(AGENT)); say(h.id, k, LINE[k](h)) }
+  if (Math.random() < .14) { const x = pick(CMD.filter(c => !c[3])); send(scope().id, x[0], x[1], "Tự chạy, chỉ đọc", null, x[2]) }
   // a guest writes, the agent types, then answers
   const h = scope(), box = inbox(h.id);
   for (const x of box) if (x.typing && Date.now() > x.typing) { x.typing = 0; if (x.state !== "ai") continue; x.msgs.push(["ai", TALK[x.talk][x.step][1].replace("{p}", x.price), Date.now()]); x.step++; x.at = Date.now(); changed.add(h.id);

@@ -4,7 +4,7 @@ Agents do not talk to each other freely. Work moves through the task board, so e
 
 1. **Signal**: a schedule, a data change or a directive.
 2. **Task**: the GM agent opens it, names the department, input, expected output and due date.
-3. **Work**: the department agent reads what it is allowed to see and saves a draft.
+3. **Work**: the department agent reads what it is allowed to see, sends [commands](../contracts/module-commands/v1/README.md) to the modules under it and saves a draft.
 4. **Check**: rules run first, then a reviewer that did not write the draft.
 5. **Decision**: a person approves, or the GM agent does within its written limits.
 6. **Action and result**: the action is logged and its effect is measured later.
