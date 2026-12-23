@@ -1,0 +1,17 @@
+name: Shared Core prototype smoke
+on:
+  pull_request:
+    paths:
+      - 'database/prototypes/shared-core/**'
+      - '.github/workflows/shared-core-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PostgreSQL prototype checks
+        run: bash database/prototypes/shared-core/smoke.sh

@@ -1,0 +1,70 @@
+[
+  {
+    "schema_version": "1.0",
+    "source_system": "innsync",
+    "source_instance": "synthetic-test",
+    "occurred_at": "2026-12-22T00:00:00Z",
+    "published_at": "2026-12-22T00:00:01Z",
+    "organization_id": "00000000-0000-4000-8000-000000000001",
+    "tenant_id": "10000000-0000-4000-8000-000000000001",
+    "property_id": "20000000-0000-4000-8000-000000000001",
+    "correlation_id": "50000000-0000-4000-8000-000000000001",
+    "causation_id": null,
+    "classification": "restricted",
+    "event_id": "60000000-0000-4000-8000-000000000001",
+    "event_type": "hospitality.message.received",
+    "aggregate_type": "message",
+    "aggregate_id": "synthetic-inbound-1",
+    "payload": {
+      "message_ref": "synthetic-inbound-1",
+      "conversation_ref": "synthetic-conversation-1",
+      "channel": "example-ota",
+      "reservation_ref": "synthetic-reservation-1"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "source_system": "innsync",
+    "source_instance": "synthetic-test",
+    "occurred_at": "2026-12-22T00:00:00Z",
+    "published_at": "2026-12-22T00:00:01Z",
+    "organization_id": "00000000-0000-4000-8000-000000000001",
+    "tenant_id": "10000000-0000-4000-8000-000000000001",
+    "property_id": "20000000-0000-4000-8000-000000000001",
+    "correlation_id": "50000000-0000-4000-8000-000000000001",
+    "causation_id": null,
+    "classification": "restricted",
+    "event_id": "60000000-0000-4000-8000-000000000002",
+    "event_type": "hospitality.message.delivery_updated",
+    "aggregate_type": "message",
+    "aggregate_id": "synthetic-outbound-1",
+    "payload": {
+      "message_ref": "synthetic-outbound-1",
+      "delivery_ref": "synthetic-delivery-1",
+      "channel": "example-ota",
+      "status": "accepted"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "source_system": "innsync",
+    "source_instance": "synthetic-test",
+    "occurred_at": "2026-12-22T00:00:00Z",
+    "published_at": "2026-12-22T00:00:01Z",
+    "organization_id": "00000000-0000-4000-8000-000000000001",
+    "tenant_id": "10000000-0000-4000-8000-000000000001",
+    "property_id": "20000000-0000-4000-8000-000000000001",
+    "correlation_id": "50000000-0000-4000-8000-000000000001",
+    "causation_id": null,
+    "classification": "restricted",
+    "event_id": "60000000-0000-4000-8000-000000000003",
+    "event_type": "hospitality.reservation.changed",
+    "aggregate_type": "reservation",
+    "aggregate_id": "synthetic-reservation-1",
+    "aggregate_version": 1,
+    "payload": {
+      "reservation_ref": "synthetic-reservation-1",
+      "change_type": "updated"
+    }
+  }
+]

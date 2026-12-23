@@ -1,6 +1,6 @@
 # Operating model
 
-Agents do not talk to each other freely. Work moves through the task board, so every handover is visible.
+Agents do not talk to each other freely. Work moves through the task board, so every handover is visible. The technical gate for each run is defined in [ADR-006](decisions/ADR-006-shared-ai-runtime.md).
 
 1. **Signal**: a schedule, a data change or a directive.
 2. **Task**: the GM agent opens it, names the department, input, expected output and due date.
