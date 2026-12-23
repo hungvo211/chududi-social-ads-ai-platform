@@ -1,0 +1,26 @@
+# Client Management
+
+Owner: Client Delivery. One place to manage client hotels' accounts: advertising, social messages and OTA messages. The sandbox in `pilot/` is the first version, with synthetic data only.
+
+## Agents in this module
+
+| Agent | Does | Hands to a person when |
+|---|---|---|
+| Ads | Watches spend, proposes changes ([rules](ads.md)) | Any change to a live campaign |
+| Booking advisor | Answers and advises guests on social channels, prepares quotes | The guest asks for a person, a complaint, a price outside policy, low confidence |
+| OTA messages | Drafts or sends replies on supported OTA channels through InnSync | The channel does not support sending, changes to a booking, refunds |
+
+The Client Delivery agent works as operations manager. It assigns work and reads results; it does not approve changes or send messages.
+
+## Messages and InnSync
+
+- One conversation record, shown in this module and in the InnSync message section of the right hotel.
+- One sender at a time. When hotel staff take over, queued agent replies are cancelled.
+- Staff see the reason for the handover and the conversation so far.
+- A conversation does not need a booking. Messages without a known hotel wait in the routing queue.
+
+See [ADR-004](../../../docs/decisions/ADR-004-customer-conversation.md) and [ADR-005](../../../docs/decisions/ADR-005-lead-prebooking.md).
+
+## Open
+
+InnSync message API, which OTA channels allow sending, data terms with hotels, handover hours and response times.

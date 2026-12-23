@@ -1,4 +1,4 @@
-# Ads Control
+# Ads
 
 Owner: Client Delivery. Advertising accounts belong to the client hotel; CHUDUDI holds managed access.
 

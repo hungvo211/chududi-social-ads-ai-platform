@@ -6,7 +6,7 @@ Depends on: ADR-001 to ADR-006. Amends: ADR-001
 
 ## Decision
 
-1. This repository becomes the CHUDUDI platform. Ads Control is one module, owned by Client Delivery.
+1. This repository becomes the CHUDUDI platform. Client Management, which includes ads and guest messages, is one module owned by Client Delivery.
 2. Data is one **unified system**, not one database for everything. Databases may be separate; identifiers, catalog, permissions and sharing rules are common.
 3. Stores are separated by ownership: client data, CHUDUDI internal data, market data. Departments share through published views with permissions.
 4. InnSync stays in its own repository and keeps writing its own data. It adopts the shared identifiers first and joins the unified system later. Identity follows ADR-002: organization, tenant (workspace), property.
