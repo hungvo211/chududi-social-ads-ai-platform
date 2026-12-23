@@ -1,11 +1,25 @@
-# CHUDUDI AI Platform
+# CHUDUDI platform
 
-Shared AI and Data Platform for CHUDUDI, InnSync and future Market Research, Finance, Operations and HR domains.
+One repository for the systems CHUDUDI builds to run its services and its own departments. Each function is a module. Modules share the same identifiers, permissions, tasks, approvals and logs, so they work as one company instead of separate tools.
 
-## Approved architecture — 2026-12-22
+## Layout
 
-CHUDUDI provides shared AI orchestration, governed tools, knowledge, conversations, marketing and analytics. InnSync remains the authoritative PMS and Channex/OTA gateway. Integrate via APIs and reliable events, never direct cross-domain writes.
+| Path | Contents |
+|---|---|
+| `platform/` | Shared services every module must use |
+| `modules/client_delivery/ads_control/` | Advertising control for client hotels, a function of Client Delivery |
+| `modules/market_data/` | Vietnam travel market data |
+| `database/` | Migrations and fixtures |
+| `architecture/`, `docs/` | Design, policies and decisions |
 
-Start with a modular monolith, PostgreSQL domain schemas, Redis workers and object storage. Keep InnSync operational storage separate. Agents operate under tenant-scoped permissions, action limits and audit. Store logical data design in architecture/data-platform and physical migrations in database. Split repositories or services only when justified.
+InnSync stays in its own repository and connects through APIs and events. See [ADR-002](docs/decisions/ADR-002-platform-monorepo-and-unified-data-system.md).
 
-No secrets or customer data belong in this repository. Physical schema and implementation details remain subject to review.
+## Status
+
+Design stage. No application code or production schema exists yet.
+
+## Rules
+
+- Adding a module: follow [the module contract](docs/module-contract.md).
+- How agents and people work together: [operating model](docs/operating-model.md).
+- No secrets, customer data or client names in this repository.
